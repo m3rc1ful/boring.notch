@@ -61,6 +61,10 @@ struct ContentView: View {
     private var computedChinWidth: CGFloat {
         var chinWidth: CGFloat = vm.closedNotchSize.width
 
+        if vm.isYieldingToMenuBar && vm.notchState == .closed {
+            return chinWidth
+        }
+
         if coordinator.expandingView.type == .battery && coordinator.expandingView.show
             && vm.notchState == .closed && Defaults[.showPowerStatusNotifications]
         {
@@ -126,7 +130,11 @@ struct ContentView: View {
                         return view
                             .animation(vm.notchState == .open ? openAnimation : closeAnimation, value: vm.notchState)
                             .animation(.smooth, value: gestureProgress)
+                            .animation(.smooth(duration: 0.2), value: vm.isYieldingToMenuBar)
                     }
+                    .modifier(NotchPointerReporting(vm: vm, onPointerLeave: {
+                        if isHovering { handleHover(false) }
+                    }))
                     .contentShape(Rectangle())
                     .onHover { hovering in
                         handleHover(hovering)
@@ -257,7 +265,10 @@ struct ContentView: View {
                     .padding(.top, 40)
                     Spacer()
                 } else {
-                    if coordinator.expandingView.type == .battery && coordinator.expandingView.show
+                    if vm.isYieldingToMenuBar && vm.notchState == .closed {
+                        // Uncover the menu bar items next to the notch
+                        Rectangle().fill(.clear).frame(width: vm.closedNotchSize.width - 20, height: vm.effectiveClosedNotchHeight)
+                    } else if coordinator.expandingView.type == .battery && coordinator.expandingView.show
                         && vm.notchState == .closed && Defaults[.showPowerStatusNotifications]
                     {
                         HStack(spacing: 0) {

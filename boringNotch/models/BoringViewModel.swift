@@ -34,6 +34,18 @@ class BoringViewModel: NSObject, ObservableObject {
 
     @Published var screenUUID: String?
 
+    /// True while the pointer is in the menu bar, so the closed notch shrinks to the physical notch.
+    @Published var isYieldingToMenuBar: Bool = false
+    /// Sent when the pointer leaves the closed notch and its window stops taking mouse events.
+    let pointerDidLeaveClosedNotch = PassthroughSubject<Void, Never>()
+    /// Frame of the drawn notch, measured from the top left corner of its window.
+    var visibleNotchFrame: CGRect = .zero {
+        didSet {
+            if visibleNotchFrame != oldValue { onVisibleNotchFrameChange?() }
+        }
+    }
+    var onVisibleNotchFrameChange: (() -> Void)?
+
     @Published var notchSize: CGSize = getClosedNotchSize()
     @Published var closedNotchSize: CGSize = getClosedNotchSize()
     

@@ -33,6 +33,7 @@ extension SkyLightOperator {
 
 class BoringNotchSkyLightWindow: NSPanel {
     private var isSkyLightEnabled: Bool = false
+    private var pointerTracker: NotchPointerTracker?
     
     override init(
         contentRect: NSRect,
@@ -93,6 +94,17 @@ class BoringNotchSkyLightWindow: NSPanel {
         }
     }
     
+    func trackPointer(for viewModel: BoringViewModel) {
+        pointerTracker?.stop()
+        pointerTracker = NotchPointerTracker(window: self, viewModel: viewModel)
+    }
+
+    override func close() {
+        pointerTracker?.stop()
+        pointerTracker = nil
+        super.close()
+    }
+
     func enableSkyLight() {
         if !isSkyLightEnabled {
             SkyLightOperator.shared.delegateWindow(self)

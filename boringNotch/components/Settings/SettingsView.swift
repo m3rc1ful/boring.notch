@@ -324,6 +324,9 @@ struct GeneralSettings: View {
             Defaults.Toggle(key: .openNotchOnHover) {
                 Text("Open notch on hover")
             }
+            Defaults.Toggle(key: .yieldToMenuBar) {
+                Text("Make room for menu bar items")
+            }
             Defaults.Toggle(key: .enableHaptics) {
                     Text("Enable haptic feedback")
             }
