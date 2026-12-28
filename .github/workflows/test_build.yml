@@ -17,7 +17,8 @@ permissions:
 jobs:
   test-build:
     name: Build installable app
-    runs-on: macos-26
+    # Apple silicon runners are often unavailable. The app is universal, so an Intel one works too.
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
