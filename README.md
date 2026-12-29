@@ -2,9 +2,11 @@
   <br>
   <a href="http://theboring.name"><img src="https://framerusercontent.com/images/RFK4vs0kn8pRMuOO58JeyoemXA.png?scale-down-to=256" alt="Boring Notch" width="150"></a>
   <br>
-  Boring Notch
+  m3rc1ful notch
   <br>
 </h1>
+
+<p align="center">A personal fork of <a href="https://github.com/TheBoredTeam/boring.notch">Boring Notch</a> by TheBoredTeam.</p>
 
 
 <p align="center">
@@ -23,7 +25,7 @@
 </p>
 <!--Welcome to **Boring.Notch**, the coolest way to make your MacBook's notch the star of the show! Forget about those boring status bars—our notch turns into a dynamic music control center, complete with a snazzy visualizer and all the music controls you need. It's like having a mini concert right at the top of your screen! -->
 
-Say hello to **Boring Notch**, the coolest way to make your MacBook’s notch the star of the show! Say goodbye to boring status bars: with Boring Notch, your notch transforms into a dynamic music control center, complete with a vibrant visualizer and all the essential music controls you need. But that’s just the start! Boring Notch also offers calendar integration, a handy file shelf with AirDrop support, a complete MacOS HUD replacement and more!
+Say hello to **m3rc1ful notch**, the coolest way to make your MacBook’s notch the star of the show! Say goodbye to boring status bars: with m3rc1ful notch, your notch transforms into a dynamic music control center, complete with a vibrant visualizer and all the essential music controls you need. But that’s just the start! m3rc1ful notch also offers calendar integration, a handy file shelf with AirDrop support, a complete MacOS HUD replacement and more!
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/2d5f69c1-6e7b-4bc2-a6f1-bb9e27cf88a8" alt="Demo GIF" />
@@ -50,53 +52,18 @@ Say hello to **Boring Notch**, the coolest way to make your MacBook’s notch th
 
 ---
 
-### Option 1: Download and Install Manually
+### Download
 
-<a href="https://github.com/TheBoredTeam/boring.notch/releases/latest/download/boringNotch.dmg" target="_self"><img width="200" src="https://github.com/user-attachments/assets/e3179be1-8416-4b8a-b417-743e1ecc67d6" alt="Download for macOS" /></a>
+Get the latest `.dmg` from [Releases](https://github.com/m3rc1ful/boring.notch/releases/latest) and drag **m3rc1ful notch** to your `/Applications` folder.
 
-Once downloaded, open the `.dmg` and move **Boring Notch** to your `/Applications` folder.
-
-> [!IMPORTANT]
-> We don't have an Apple Developer account (yet 👀), so macOS will warn you that Boring Notch is from an unidentified developer on first launch. This is expected behavior.
->
-> You'll need to bypass this before the app will open. You only need to do this once. Use one of the methods below.
-
----
-
-#### Recommended: Terminal (Always Works)
-
-This is the quickest and easiest method. It only requires a single command and works consistently for all users. System Settings can sometimes fail and won't work for non-admin users.
-
-After moving Boring Notch to your Applications folder, run:
+The app isn't signed with an Apple developer certificate, so macOS blocks it the first time. Run this once before opening it:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Boring Notch.app"
+xattr -dr com.apple.quarantine "/Applications/m3rc1ful notch.app"
 ```
-
-Then open the app normally.
-
----
-
-#### Alternative: System Settings
 
 > [!NOTE]
-> This method doesn't work for all users. If this doesn't work, use the Terminal method above.
-
-1. Try to open the app — you'll see a security warning.
-2. Click **OK** to dismiss it.
-3. Open **System Settings** > **Privacy & Security**.
-4. Scroll to the bottom and click **Open Anyway** next to the Boring Notch warning.
-5. Confirm if prompted.
-
----
-
-### Option 2: Install via Homebrew
-
-You can also install using [Homebrew](https://brew.sh). The Homebrew installation automatically bypasses the macOS security warning described above.
-
-```bash
-brew install --cask TheBoredTeam/boring-notch/boring-notch
-```
+> m3rc1ful notch shares its settings and permissions with Boring Notch. Delete Boring Notch before using it, and don't run both.
 
 ## Usage
 
@@ -141,7 +108,7 @@ brew install --cask TheBoredTeam/boring-notch/boring-notch
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/TheBoredTeam/boring.notch.git
+   git clone https://github.com/m3rc1ful/boring.notch.git
    cd boring.notch
    ```
 

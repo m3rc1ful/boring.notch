@@ -1,0 +1,137 @@
+name: Build and release
+
+# Tests and builds every push. When MARKETING_VERSION has no release yet, it is published
+# with the text of RELEASE_NOTES.md.
+on:
+  push:
+    branches:
+      - main
+      - 'claude/**'
+  workflow_dispatch:
+
+concurrency:
+  group: fork-release-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  APP_NAME: m3rc1ful notch
+  DMG_NAME: m3rc1ful-notch.dmg
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: swift test --package-path Tests
+
+  build:
+    name: Build
+    # Apple silicon runners are often unavailable. The app is universal, so an Intel one works too.
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Hardened runtime is off because it rejects the bundled frameworks when they are ad-hoc signed.
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project boringNotch.xcodeproj \
+            -scheme boringNotch \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath build \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY=- \
+            ENABLE_HARDENED_RUNTIME=NO \
+            ONLY_ACTIVE_ARCH=NO \
+            > build.log 2>&1 || { grep -E 'error:' build.log || tail -50 build.log; exit 1; }
+
+      - name: Check signature and name
+        id: version
+        run: |
+          APP="build/Build/Products/Release/$APP_NAME.app"
+          codesign --verify --deep --strict "$APP"
+          lipo -archs "$APP/Contents/MacOS/$APP_NAME"
+          plutil -extract CFBundleDisplayName raw "$APP/Contents/Info.plist"
+          VERSION="$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")"
+          echo "version=$VERSION" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Launch
+        run: |
+          "build/Build/Products/Release/$APP_NAME.app/Contents/MacOS/$APP_NAME" > launch.log 2>&1 &
+          PID=$!
+          sleep 15
+          if ! kill -0 "$PID"; then
+            echo "::error::The app quit within 15 seconds"
+            cat launch.log
+            exit 1
+          fi
+          echo "The app is still running after 15 seconds"
+
+          # The Now Playing adapter has to come back when it exits.
+          ADAPTER='mediaremote-adapter.pl .* stream'
+          if OLD="$(pgrep -f "$ADAPTER")"; then
+            kill $OLD
+            sleep 6
+            NEW="$(pgrep -f "$ADAPTER")" || { echo "::error::The adapter did not restart"; cat launch.log; exit 1; }
+            [ "$NEW" != "$OLD" ] || { echo "::error::The adapter did not exit"; exit 1; }
+            echo "The adapter restarted ($OLD -> $NEW)"
+          else
+            echo "::warning::The adapter was not running, so its restart was not checked"
+            cat launch.log
+          fi
+          kill "$PID"
+
+      - name: Create disk image
+        run: |
+          mkdir dmg
+          ditto "build/Build/Products/Release/$APP_NAME.app" "dmg/$APP_NAME.app"
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "$APP_NAME" -srcfolder dmg -format UDZO "$DMG_NAME"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dmg
+          path: ${{ env.DMG_NAME }}
+          if-no-files-found: error
+
+  release:
+    name: Release
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dmg
+      - name: Publish
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG is already released"
+            exit 0
+          fi
+          gh release create "$TAG" "$DMG_NAME" \
+            --target "$GITHUB_SHA" \
+            --title "$APP_NAME ${TAG#v}" \
+            --notes-file RELEASE_NOTES.md
