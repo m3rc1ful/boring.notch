@@ -93,6 +93,35 @@ jobs:
           fi
           kill "$PID"
 
+      # Installs a copy that claims to be an old version and lets it update itself to the published release.
+      - name: Update from the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LATEST="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
+          APP="/Applications/$APP_NAME.app"
+          ditto "build/Build/Products/Release/$APP_NAME.app" "$APP"
+          plutil -replace CFBundleShortVersionString -string 0.0.1 "$APP/Contents/Info.plist"
+          codesign --force --sign - --preserve-metadata=identifier,entitlements "$APP"
+          "$APP/Contents/MacOS/$APP_NAME" --install-latest-release > update.log 2>&1 &
+          OLD=$!
+          for _ in $(seq 60); do
+            sleep 1
+            VERSION="$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist" || true)"
+            NEW="$(pgrep -f "^$APP/Contents/MacOS/" | grep -vx "$OLD" || true)"
+            if [ "v$VERSION" = "$LATEST" ] && [ -n "$NEW" ] && ! kill -0 "$OLD" 2> /dev/null; then
+              break
+            fi
+          done
+          echo "Installed v$VERSION, latest $LATEST, old process $OLD, new process ${NEW:-none}"
+          if [ "v$VERSION" != "$LATEST" ] || [ -z "$NEW" ] || kill -0 "$OLD" 2> /dev/null; then
+            echo "::error::The app did not update itself"
+            cat update.log
+            exit 1
+          fi
+          codesign --verify --deep --strict "$APP"
+          kill $NEW
+
       - name: Create disk image
         run: |
           mkdir dmg

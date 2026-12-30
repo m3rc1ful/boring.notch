@@ -75,6 +75,11 @@ extension Defaults.Keys {
     static let automaticallySwitchDisplay = Key<Bool>("automaticallySwitchDisplay", default: true)
     static let releaseName = Key<String>("releaseName", default: "Flying Rabbit 🐇🪽")
     
+    // MARK: Updates
+    static let automaticallyChecksForUpdates = Key<Bool>("automaticallyChecksForUpdates", default: true)
+    static let automaticallyInstallsUpdates = Key<Bool>("automaticallyInstallsUpdates", default: false)
+    static let lastUpdateCheck = Key<Date>("lastUpdateCheck", default: .distantPast)
+
     // MARK: Behavior
     static let minimumHoverDuration = Key<TimeInterval>("minimumHoverDuration", default: 0.3)
     static let enableHaptics = Key<Bool>("enableHaptics", default: true)

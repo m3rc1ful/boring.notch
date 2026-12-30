@@ -43,7 +43,7 @@ struct BoringExtrasMenu : View {
     var github: some View {
         BoringLargeButtons(
             action: {
-                if let url = URL(string: "https://github.com/m3rc1ful/m3rc1ful.notch") {
+                if let url = URL(string: "https://github.com/m3rc1ful/boring.notch") {
                     NSWorkspace.shared.open(url)
                 }
             },

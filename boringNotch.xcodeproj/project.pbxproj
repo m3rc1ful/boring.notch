@@ -37,6 +37,7 @@
 		B7A10C122F01A00100C0FFEE /* TrackIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A10C112F01A00100C0FFEE /* TrackIdentity.swift */; };
 		B7A10C222F01A00100C0FFEE /* JSONLineBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A10C212F01A00100C0FFEE /* JSONLineBuffer.swift */; };
 		B7A10C322F01A00100C0FFEE /* Lyrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A10C312F01A00100C0FFEE /* Lyrics.swift */; };
+		B7A10C522F01A00100C0FFEE /* AppRelease.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A10C512F01A00100C0FFEE /* AppRelease.swift */; };
 		B7A10C422F01A00100C0FFEE /* NowPlayingUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A10C412F01A00100C0FFEE /* NowPlayingUpdate.swift */; };
 		1153BD932D986E4300979FB0 /* AppleMusicController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1153BD922D986E4300979FB0 /* AppleMusicController.swift */; };
 		1153BD982D9881F900979FB0 /* AppleScriptHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1153BD972D9881F900979FB0 /* AppleScriptHelper.swift */; };
@@ -211,6 +212,7 @@
 		B7A10C112F01A00100C0FFEE /* TrackIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackIdentity.swift; sourceTree = "<group>"; };
 		B7A10C212F01A00100C0FFEE /* JSONLineBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONLineBuffer.swift; sourceTree = "<group>"; };
 		B7A10C312F01A00100C0FFEE /* Lyrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lyrics.swift; sourceTree = "<group>"; };
+		B7A10C512F01A00100C0FFEE /* AppRelease.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRelease.swift; sourceTree = "<group>"; };
 		B7A10C412F01A00100C0FFEE /* NowPlayingUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingUpdate.swift; sourceTree = "<group>"; };
 		1153BD922D986E4300979FB0 /* AppleMusicController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleMusicController.swift; sourceTree = "<group>"; };
 		1153BD972D9881F900979FB0 /* AppleScriptHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleScriptHelper.swift; sourceTree = "<group>"; };
@@ -646,6 +648,7 @@
 				B7A10C212F01A00100C0FFEE /* JSONLineBuffer.swift */,
 				B7A10C312F01A00100C0FFEE /* Lyrics.swift */,
 				B7A10C412F01A00100C0FFEE /* NowPlayingUpdate.swift */,
+				B7A10C512F01A00100C0FFEE /* AppRelease.swift */,
 			);
 			path = models;
 			sourceTree = "<group>";
@@ -982,6 +985,7 @@
 				B7A10C222F01A00100C0FFEE /* JSONLineBuffer.swift in Sources */,
 				B7A10C322F01A00100C0FFEE /* Lyrics.swift in Sources */,
 				B7A10C422F01A00100C0FFEE /* NowPlayingUpdate.swift in Sources */,
+				B7A10C522F01A00100C0FFEE /* AppRelease.swift in Sources */,
 				B1A78C822C8BA08100BD51B0 /* FullscreenMediaDetection.swift in Sources */,
 				14E9FEAE2C7325770062E83F /* Button+Bouncing.swift in Sources */,
 				14D570C92C5F38890011E668 /* BoringViewModel.swift in Sources */,
@@ -1058,7 +1062,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 100000;
+				CURRENT_PROJECT_VERSION = 110000;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BoringNotchXPCHelper/Info.plist;
@@ -1066,7 +1070,7 @@
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				ARCHS = arm64;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = theboringteam.boringnotch.BoringNotchXPCHelper;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1084,7 +1088,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 100000;
+				CURRENT_PROJECT_VERSION = 110000;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BoringNotchXPCHelper/Info.plist;
@@ -1092,7 +1096,7 @@
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				ARCHS = arm64;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = theboringteam.boringnotch.BoringNotchXPCHelper;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1241,7 +1245,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 100000;
+				CURRENT_PROJECT_VERSION = 110000;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"boringNotch/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
@@ -1270,7 +1274,7 @@
 				);
 				ARCHS = arm64;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = theboringteam.boringnotch;
 				PRODUCT_NAME = "m3rc1ful notch";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1297,7 +1301,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 100000;
+				CURRENT_PROJECT_VERSION = 110000;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"boringNotch/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
@@ -1325,7 +1329,7 @@
 				);
 				ARCHS = arm64;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = theboringteam.boringnotch;
 				PRODUCT_NAME = "m3rc1ful notch";
 				PROVISIONING_PROFILE_SPECIFIER = "";

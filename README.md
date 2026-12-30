@@ -54,7 +54,7 @@ Say hello to **m3rc1ful notch**, the coolest way to make your MacBook’s notch 
 
 ### Download
 
-Get the latest `.dmg` from [Releases](https://github.com/m3rc1ful/m3rc1ful.notch/releases/latest) and drag **m3rc1ful notch** to your `/Applications` folder.
+Get the latest `.dmg` from [Releases](https://github.com/m3rc1ful/boring.notch/releases/latest) and drag **m3rc1ful notch** to your `/Applications` folder.
 
 The app isn't signed with an Apple developer certificate, so macOS blocks it the first time. Run this once before opening it:
 
@@ -108,8 +108,8 @@ xattr -dr com.apple.quarantine "/Applications/m3rc1ful notch.app"
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/m3rc1ful/m3rc1ful.notch.git
-   cd m3rc1ful.notch
+   git clone https://github.com/m3rc1ful/boring.notch.git
+   cd boring.notch
    ```
 
 2. **Open the Project in Xcode**:

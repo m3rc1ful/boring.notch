@@ -20,5 +20,7 @@ import Foundation
     func isScreenBrightnessAvailable(with reply: @escaping (Bool) -> Void)
     func currentScreenBrightness(with reply: @escaping (NSNumber?) -> Void)
     func setScreenBrightness(_ value: Float, with reply: @escaping (Bool) -> Void)
+    // Replaces the app with a release of this fork. Replies with an error message, or nil when it worked.
+    func installUpdate(version: String, sha256: String, with reply: @escaping (String?) -> Void)
 }
 

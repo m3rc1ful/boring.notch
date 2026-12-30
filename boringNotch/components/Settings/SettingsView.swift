@@ -852,10 +852,12 @@ struct About: View {
                     Text("Version info")
                 }
 
+                UpdaterSettingsView()
+
                 HStack(spacing: 30) {
                     Spacer(minLength: 0)
                     Button {
-                        if let url = URL(string: "https://github.com/m3rc1ful/m3rc1ful.notch") {
+                        if let url = URL(string: "https://github.com/m3rc1ful/boring.notch") {
                             NSWorkspace.shared.open(url)
                         }
                     } label: {

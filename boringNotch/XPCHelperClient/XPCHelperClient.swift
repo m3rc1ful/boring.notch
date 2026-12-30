@@ -241,6 +241,24 @@ final class XPCHelperClient: NSObject {
             return false
         }
     }
+
+    // MARK: - Updates
+
+    /// Returns an error message, or nil when the app was replaced.
+    nonisolated func installUpdate(version: String, sha256: String) async -> String? {
+        do {
+            let service = await MainActor.run {
+                ensureRemoteService()
+            }
+            return try await service.withContinuation { service, continuation in
+                service.installUpdate(version: version, sha256: sha256) { message in
+                    continuation.resume(returning: message)
+                }
+            }
+        } catch {
+            return error.localizedDescription
+        }
+    }
 }
 
 extension Notification.Name {

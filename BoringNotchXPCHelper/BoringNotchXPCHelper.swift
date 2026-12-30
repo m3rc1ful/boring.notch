@@ -11,7 +11,18 @@ import IOKit
 import CoreGraphics
 
 class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
-    
+
+    @objc func installUpdate(version: String, sha256: String, with reply: @escaping (String?) -> Void) {
+        Task.detached {
+            do {
+                try await UpdateInstaller.install(version: version, sha256: sha256)
+                reply(nil)
+            } catch {
+                reply(error.localizedDescription)
+            }
+        }
+    }
+
     @objc func isAccessibilityAuthorized(with reply: @escaping (Bool) -> Void) {
         reply(AXIsProcessTrusted())
     }

@@ -270,6 +270,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if CommandLine.arguments.contains("--install-latest-release") {
+            Task { await SoftwareUpdater.shared.installLatestRelease() }
+        } else {
+            SoftwareUpdater.shared.startAutomaticChecks()
+        }
 
         NotificationCenter.default.addObserver(
             self,

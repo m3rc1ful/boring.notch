@@ -1,27 +1,16 @@
-First release of m3rc1ful notch, a personal fork of [Boring Notch](https://github.com/TheBoredTeam/boring.notch) 2.7.3.
+m3rc1ful notch now updates itself from this fork's releases. It never contacts the original Boring Notch for updates.
 
 Requires an Apple silicon Mac with macOS 27 or later.
 
-## Menu bar
-- The closed notch shrinks while the pointer is in the menu bar, so the items beside it are visible and clickable. You can turn this off in Settings → General.
-
-## Music
-- Songs with the same artwork no longer replay the animation and pop-up, or look up lyrics again, on every update.
-- Track changes are no longer missed when a title has non-English characters.
-- Now Playing restarts by itself if its helper stops.
-
-## Lyrics
-- A slow response can no longer show the previous song's lyrics.
-- Songs and artists with `&` or `+` in the name are found.
-- Results that match the song's length and have synced lyrics are preferred.
-- Lines with millisecond timestamps are no longer skipped.
-
 ## Updates
-- "Check for Updates…" opens this fork's releases page. The app no longer updates to the original Boring Notch.
+- "Check for Updates…" finds, installs and opens the new version.
+- The app checks once a day and asks before installing. In Settings → About you can turn that off, or have updates install without asking.
+- macOS may ask for permissions such as Accessibility again after an update, because the app isn't signed with an Apple developer certificate.
 
 ## Install
-1. Quit Boring Notch and delete it from Applications. m3rc1ful notch keeps its settings.
-2. Open the `.dmg` and drag m3rc1ful notch to Applications.
+Version 1.0.0 can't update itself, so install this one by hand:
+1. Quit m3rc1ful notch.
+2. Open the `.dmg` and drag m3rc1ful notch to Applications, replacing the old copy.
 3. Run this once before opening it:
 
 ```bash
