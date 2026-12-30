@@ -47,8 +47,8 @@ Say hello to **m3rc1ful notch**, the coolest way to make your MacBook’s notch 
 ## Installation
 
 **System Requirements:**
-- macOS **14 Sonoma** or later
-- Apple Silicon or Intel Mac
+- macOS **27** or later
+- Apple silicon Mac
 
 ---
 
@@ -101,8 +101,8 @@ xattr -dr com.apple.quarantine "/Applications/m3rc1ful notch.app"
 
 ### Prerequisites
 
-- **macOS 15.6 or later**
-- **Xcode 26 or later**
+- **macOS 27 or later**
+- **Xcode 27 or later**
 
 ### Installation
 

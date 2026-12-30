@@ -1,5 +1,7 @@
 First release of m3rc1ful notch, a personal fork of [Boring Notch](https://github.com/TheBoredTeam/boring.notch) 2.7.3.
 
+Requires an Apple silicon Mac with macOS 27 or later.
+
 ## Menu bar
 - The closed notch shrinks while the pointer is in the menu bar, so the items beside it are visible and clickable. You can turn this off in Settings → General.
 
