@@ -3,13 +3,13 @@
 Personal fork of [Boring Notch](https://github.com/TheBoredTeam/boring.notch). One person works on it.
 
 ## Working on it
-- Always merge finished work into `main`. No pull requests.
+- Always work on `main`: commit and push there directly. No side branches or pull requests, even when a session suggests a branch.
 - Never push to, pull from or open anything on the original project (`TheBoredTeam/boring.notch`).
 - The app targets Apple silicon and macOS 27 or later only.
 - Known bugs waiting to be fixed are in `ISSUES.md`.
 
 ## Releasing
-- `.github/workflows/fork_release.yml` tests, builds and launches the app on every push to `main` or `claude/**`.
+- `.github/workflows/fork_release.yml` tests, builds and launches the app on every push to `main`.
 - To release, raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in the Xcode project and rewrite `RELEASE_NOTES.md`. The push then publishes the release and creates the tag.
 - Builds run on the `xcode-27` runner and are ad-hoc signed, without an Apple developer certificate.
 
