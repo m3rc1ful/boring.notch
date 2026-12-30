@@ -60,6 +60,8 @@ enum UpdateInstaller {
         let newApp = staging.appendingPathComponent(appName)
         try run("/usr/bin/ditto", volume.appendingPathComponent(appName).path, newApp.path)
 
+        // Gatekeeper blocks quarantined apps without an Apple developer certificate. The checksum was checked above.
+        try? run("/usr/bin/xattr", "-dr", "com.apple.quarantine", newApp.path)
         try run("/usr/bin/codesign", "--verify", "--deep", "--strict", newApp.path)
         let info = NSDictionary(contentsOf: newApp.appendingPathComponent("Contents/Info.plist"))
         guard info?["CFBundleIdentifier"] as? String == installed,
@@ -67,7 +69,16 @@ enum UpdateInstaller {
             throw Failure("The download is not the expected app.")
         }
 
-        _ = try files.replaceItemAt(appURL, withItemAt: newApp, options: .usingNewMetadataOnly)
+        do {
+            _ = try files.replaceItemAt(appURL, withItemAt: newApp, options: .usingNewMetadataOnly)
+        } catch {
+            throw Failure("""
+                macOS didn’t allow the app to be replaced. Check that m3rc1ful notch is allowed in \
+                System Settings → Privacy & Security → App Management, then try again.
+
+                \(error.localizedDescription)
+                """)
+        }
     }
 
     private static func run(_ tool: String, _ arguments: String...) throws {
