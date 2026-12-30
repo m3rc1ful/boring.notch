@@ -13,7 +13,7 @@ struct CheckForUpdatesView: View {
 
     var body: some View {
         Button("Check for Updates…") {
-            if let url = URL(string: "https://github.com/m3rc1ful/boring.notch/releases/latest") {
+            if let url = URL(string: "https://github.com/m3rc1ful/m3rc1ful.notch/releases/latest") {
                 openURL(url)
             }
         }
